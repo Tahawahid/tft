@@ -1,6 +1,8 @@
 name: Release theme & plugin zips
 
-# Use when `wordpress-theme/` is the GitHub repository root.
+# Use when this folder is the GitHub repository root.
+# Zips are built FROM INSIDE each package so the archive root is the theme/plugin files
+# (not an extra nested tft/ or tft-core/ folder).
 on:
   release:
     types: [published]
@@ -13,11 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Zip theme
-        run: zip -r tft.zip tft -x "tft/node_modules/*" "tft/src/*" "tft/package-lock.json"
+      - name: Zip theme (from inside tft/)
+        run: |
+          cd tft
+          zip -r ../tft.zip . -x "node_modules/*" -x "node_modules/**" -x "src/*" -x "src/**" -x "package-lock.json"
 
-      - name: Zip plugin
-        run: zip -r tft-core.zip tft-core
+      - name: Zip plugin (from inside tft-core/)
+        run: |
+          cd tft-core
+          zip -r ../tft-core.zip . 
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2

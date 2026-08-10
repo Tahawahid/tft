@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       TFT Core
- * Plugin URI:        https://github.com/REPLACE_OWNER/REPLACE_REPO
+ * Plugin URI:        https://github.com/Tahawahid/tft
  * Description:       Custom post types, fields, shortcodes, site settings, and contact form for The Finishing Touch.
- * Version:           0.1.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            The Finishing Touch
@@ -15,17 +15,17 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('TFT_CORE_VERSION', '0.1.0');
+define('TFT_CORE_VERSION', '1.1.0');
 define('TFT_CORE_FILE', __FILE__);
 define('TFT_CORE_PATH', plugin_dir_path(__FILE__));
 define('TFT_CORE_URL', plugin_dir_url(__FILE__));
 
 /**
  * GitHub public repo for plugin updates (owner/repo).
- * Change after the repo exists. Release assets must include tft-core.zip.
+ * Release assets must include tft-core.zip.
  */
 if (! defined('TFT_CORE_GITHUB_REPO')) {
-	define('TFT_CORE_GITHUB_REPO', 'REPLACE_OWNER/REPLACE_REPO');
+	define('TFT_CORE_GITHUB_REPO', 'Tahawahid/tft');
 }
 
 /**

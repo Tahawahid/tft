@@ -7,7 +7,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('TFT_THEME_VERSION', '0.1.0');
+define('TFT_THEME_VERSION', '1.1.0');
 define('TFT_THEME_DIR', get_template_directory());
 define('TFT_THEME_URI', get_template_directory_uri());
 
@@ -15,7 +15,7 @@ define('TFT_THEME_URI', get_template_directory_uri());
  * GitHub repo for theme zip updates (owner/repo). Overridden by TFT Core setting when available.
  */
 if (! defined('TFT_THEME_GITHUB_REPO')) {
-	define('TFT_THEME_GITHUB_REPO', 'REPLACE_OWNER/REPLACE_REPO');
+	define('TFT_THEME_GITHUB_REPO', 'Tahawahid/tft');
 }
 
 require_once TFT_THEME_DIR . '/inc/setup.php';

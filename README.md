@@ -54,12 +54,23 @@ Listed under **TFT → Site Settings → Shortcodes**.
 
 ## GitHub updates (public repo)
 
-1. Create public GitHub repo; set `owner/repo` in **TFT → Site Settings → Updates**
-2. Also replace `REPLACE_OWNER/REPLACE_REPO` in theme/plugin headers if desired
-3. Tag a release (e.g. `v0.1.1`) — the workflow builds `tft.zip` + `tft-core.zip`
-4. WordPress Admin → **Updates** shows theme/plugin updates like any other plugin
+1. Set `Tahawahid/tft` in **TFT → Site Settings → Updates** (or rely on the built-in default)
+2. Bump versions, push, then publish a GitHub Release (e.g. tag `v1.1.0`)
+3. The workflow zips **from inside** `tft/` and `tft-core/` (no nested folder) and attaches `tft.zip` + `tft-core.zip`
+4. WordPress Admin → **Updates** shows theme/plugin updates
 
-Bump `Version` in `tft/style.css` and `tft-core/tft-core.php` (and `TFT_*_VERSION` constants) before each release.
+### Manual zip (if you ever need it)
+
+Do **not** zip the parent folder. Zip from inside each package:
+
+```powershell
+cd tft
+Compress-Archive -Path * -DestinationPath ..\tft.zip
+cd ..\tft-core
+Compress-Archive -Path * -DestinationPath ..\tft-core.zip
+```
+
+Archive root should contain `style.css` / `tft-core.php` directly — not `tft/tft/...`.
 
 ## SEO
 

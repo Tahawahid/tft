@@ -1,7 +1,7 @@
 {
   "name": "tft-theme",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.1.0",
   "scripts": {
     "dev": "tailwindcss -i ./src/css/input.css -o ./assets/css/main.css --watch",
     "build": "tailwindcss -i ./src/css/input.css -o ./assets/css/main.css --minify"
