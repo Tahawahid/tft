@@ -24,13 +24,10 @@ class TFT_Core_Plugin {
 	}
 
 	/**
-	 * Hook subsystems.
+	 * Hook subsystems. CPT/tax register on the init action separately.
 	 */
 	public function init() {
 		load_plugin_textdomain('tft-core', false, dirname(plugin_basename(TFT_CORE_FILE)) . '/languages');
-
-		TFT_Core_Post_Types::register();
-		TFT_Core_Taxonomies::register();
 
 		TFT_Core_Site_Settings::instance()->hooks();
 		TFT_Core_Meta_Boxes::instance()->hooks();

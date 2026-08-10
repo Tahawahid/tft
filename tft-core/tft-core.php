@@ -9,7 +9,6 @@
  * Author:            The Finishing Touch
  * License:           GPL-2.0-or-later
  * Text Domain:       tft-core
- * Update URI:        https://github.com/REPLACE_OWNER/REPLACE_REPO
  */
 
 if (! defined('ABSPATH')) {
@@ -29,13 +28,55 @@ if (! defined('TFT_CORE_GITHUB_REPO')) {
 	define('TFT_CORE_GITHUB_REPO', 'REPLACE_OWNER/REPLACE_REPO');
 }
 
-require_once TFT_CORE_PATH . 'includes/helpers.php';
-require_once TFT_CORE_PATH . 'includes/class-autoloader.php';
+/**
+ * Load plugin PHP files. Fails clearly if the zip was incomplete.
+ *
+ * @return bool
+ */
+function tft_core_load_files() {
+	$files = array(
+		'includes/helpers.php',
+		'includes/class-post-types.php',
+		'includes/class-taxonomies.php',
+		'includes/class-meta.php',
+		'includes/class-fields.php',
+		'includes/class-meta-boxes.php',
+		'includes/class-site-settings.php',
+		'includes/class-shortcodes.php',
+		'includes/class-contact-form.php',
+		'includes/class-updater.php',
+		'includes/class-admin-assets.php',
+		'includes/class-plugin.php',
+	);
 
-TFT_Core_Autoloader::register();
+	foreach ($files as $relative) {
+		$path = TFT_CORE_PATH . $relative;
+		if (! file_exists($path)) {
+			if (function_exists('wp_die')) {
+				wp_die(
+					sprintf(
+						/* translators: %s: relative file path */
+						esc_html__('TFT Core is missing required file: %s. Re-upload the full plugin folder (not a partial zip).', 'tft-core'),
+						esc_html($relative)
+					),
+					esc_html__('TFT Core install error', 'tft-core'),
+					array('response' => 500, 'back_link' => true)
+				);
+			}
+			return false;
+		}
+		require_once $path;
+	}
+
+	return true;
+}
+
+if (! tft_core_load_files()) {
+	return;
+}
 
 /**
- * Boot the plugin.
+ * Boot the plugin after WordPress is ready.
  */
 function tft_core_init() {
 	TFT_Core_Plugin::instance()->init();
@@ -43,7 +84,16 @@ function tft_core_init() {
 add_action('plugins_loaded', 'tft_core_init');
 
 /**
- * Activation: flush rewrite rules after CPT/tax register.
+ * CPT / taxonomies must register on init (not plugins_loaded).
+ */
+function tft_core_register_content_types() {
+	TFT_Core_Post_Types::register();
+	TFT_Core_Taxonomies::register();
+}
+add_action('init', 'tft_core_register_content_types', 5);
+
+/**
+ * Activation: register types then flush rewrites.
  */
 function tft_core_activate() {
 	TFT_Core_Post_Types::register();

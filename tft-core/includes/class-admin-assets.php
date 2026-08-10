@@ -39,8 +39,9 @@ class TFT_Core_Admin_Assets {
 			return;
 		}
 
-		$allowed = array('page', 'treatment', 'edit-treatment_category');
-		if (! in_array($screen->id, $allowed, true) && 'treatment_category' !== $screen->taxonomy) {
+		$allowed  = array('page', 'treatment', 'edit-treatment_category');
+		$taxonomy = isset($screen->taxonomy) ? $screen->taxonomy : '';
+		if (! in_array($screen->id, $allowed, true) && 'treatment_category' !== $taxonomy) {
 			return;
 		}
 
