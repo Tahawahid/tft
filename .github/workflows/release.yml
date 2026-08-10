@@ -1,0 +1,29 @@
+name: Release theme & plugin zips
+
+# Use when `wordpress-theme/` is the GitHub repository root.
+on:
+  release:
+    types: [published]
+
+jobs:
+  build-zips:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip theme
+        run: zip -r tft.zip tft -x "tft/node_modules/*" "tft/src/*" "tft/package-lock.json"
+
+      - name: Zip plugin
+        run: zip -r tft-core.zip tft-core
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            tft.zip
+            tft-core.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

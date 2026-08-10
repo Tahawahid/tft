@@ -1,0 +1,9 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.lnk
+.idea/
+.vscode/
+
+# Theme Node (compiled CSS in assets/css is committed)
+tft/node_modules/
